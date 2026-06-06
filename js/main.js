@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---------- 2.5 BGM（背景音乐，仅在主界面及之后页面播放） ----------
   let bgmAudio = null;
   try {
-    bgmAudio = new Audio('assets/audio/bgm.MP3');
+    bgmAudio = new Audio('assets/audio/bgm.mp3');
     bgmAudio.loop = true;
     bgmAudio.preload = 'auto';
   } catch (e) { /* BGM 不可用 */ }
