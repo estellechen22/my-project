@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>祺贵人告发记</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+
+    <!-- ==================== 开场画面 ==================== -->
+    <div id="page-opening" class="page page-opening">
+      <!-- 背景 -->
+      <div class="opening-bg"></div>
+      <!-- 顶部游戏标题 -->
+      <div class="opening-title">《祺贵人告发记》</div>
+      <!-- 音频控制 -->
+      <div class="audio-control" id="audio-control">
+        <span class="audio-icon" id="audio-toggle"><img class="audio-img" src="assets/speaker.png" alt="声音"></span>
+      </div>
+      <!-- 文字框 -->
+      <div class="opening-speech-bubble">
+        <p class="speech-text">臣妾要告发熹贵妃私通</p>
+        <p class="speech-text">秽乱后宫，罪不容诛！</p>
+      </div>
+      <!-- 提示说明 -->
+      <div class="opening-hint">祺贵人愚蠢却实在美丽，<br>请帮助祺贵人收集证据，成功告发，<br>扳倒甄嬛。</div>
+      <!-- 右下角：祺贵人形象 -->
+      <div class="opening-character" id="opening-character">
+        <img src="assets/characters/qiguiren.png" alt="祺贵人" class="qiguiren-img">
+      </div>
+      <!-- 开始按钮 -->
+      <button class="btn-start" id="btn-start" disabled>开　始</button>
+    </div>
+
+    <!-- ==================== 主界面 ==================== -->
+    <div id="page-main" class="page page-main" style="display:none;">
+      <div class="main-bg"></div>
+      <!-- 顶部状态栏 -->
+      <div class="top-bar">
+        <span class="game-title">祺贵人告发记</span>
+        <span class="top-bar-right">
+          <span class="bgm-pause"><img class="audio-img-sm" src="assets/stop.png" alt="暂停"></span>
+          <span class="bgm-toggle"><img class="audio-img-sm" src="assets/speaker.png" alt="音乐"></span>
+          <span class="stamina-display"><img class="stamina-icon" src="assets/stamina.png" alt="体力"> <span id="stamina-count">20</span></span>
+        </span>
+      </div>
+      <!-- 主菜单 -->
+      <div class="main-menu">
+        <!-- 游戏规则提示 -->
+        <div class="rules-trigger">
+          <span class="rules-link">📜 游戏规则</span>
+          <div class="rules-tooltip">
+            <p class="rt-line">1. 玩「后宫搜寻」（连连看），每局通关掉落随机数量合欢花</p>
+            <p class="rt-line">2. 前往「证据合成」，用合欢花逐级合成证据链</p>
+            <p class="rt-line">3. 集齐全部证据 → 合成甄嬛小像 → 呈递御前告发！</p>
+          </div>
+        </div>
+        <button class="btn-menu btn-link" id="btn-link">
+          <span class="btn-icon"><img class="menu-icon" src="assets/magnifier.png" alt="后宫搜寻"></span>
+          <span class="btn-label">后宫搜寻</span>
+          <span class="btn-sub-label">（连连看）</span>
+        </button>
+        <button class="btn-menu btn-synthesis" id="btn-synthesis">
+          <span class="btn-icon"><img class="menu-icon" src="assets/evidence_synth.png" alt="证据合成"></span>
+          <span class="btn-label">证据合成</span>
+          <span class="btn-sub-label">（合成系统）</span>
+        </button>
+      </div>
+      <!-- 重置游戏 -->
+      <button class="btn-reset" id="btn-reset"><img class="restart-icon" src="assets/restart.png" alt="">重置游戏</button>
+      <!-- 证据进度 -->
+      <div class="evidence-progress">
+        <p class="progress-title">证据收集进度</p>
+        <div class="evidence-chain" id="evidence-chain">
+          <div class="evi-slot" data-evi="hehuanhua"><img class="evi-emoji evidence-img" src="assets/evidence/hehuanhua.png" alt="合欢花"><span class="evi-label">合欢花</span></div>
+          <div class="evi-arrow">→</div>
+          <div class="evi-slot" data-evi="shanhushouchuan"><img class="evi-emoji evidence-img" src="assets/evidence/shanhushouchuan.png" alt="珊瑚手钏"><span class="evi-label">珊瑚手钏</span></div>
+          <div class="evi-arrow">→</div>
+          <div class="evi-slot" data-evi="zhudi"><img class="evi-emoji evidence-img" src="assets/evidence/zhudi.png" alt="竹笛"><span class="evi-label">竹笛</span></div>
+          <div class="evi-arrow">→</div>
+          <div class="evi-slot" data-evi="yupei"><img class="evi-emoji evidence-img" src="assets/evidence/yupei.png" alt="玉佩"><span class="evi-label">玉佩</span></div>
+          <div class="evi-arrow">→</div>
+          <div class="evi-slot" data-evi="dixuerenqinwan"><img class="evi-emoji evidence-img" src="assets/evidence/dixuerenqinwan.png" alt="认亲碗"><span class="evi-label">认亲碗</span></div>
+          <div class="evi-arrow">→</div>
+          <div class="evi-slot" data-evi="hujia"><img class="evi-emoji evidence-img" src="assets/evidence/hujia.png" alt="护甲"><span class="evi-label">护甲</span></div>
+          <div class="evi-arrow">→</div>
+          <div class="evi-slot evi-final" data-evi="xiaoxiang"><img class="evi-emoji evidence-img" src="assets/evidence/xiaoxiang.png" alt="小像"><span class="evi-label">小像</span></div>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+        <p class="inventory-text" id="inventory-text">当前持有：合欢花 x0</p>
+      </div>
+    </div>
+
+    <!-- ==================== 连连看游戏页面 ==================== -->
+    <div id="page-game" class="page page-game" style="display:none;">
+      <div class="game-bg"></div>
+      <div class="top-bar">
+        <button class="btn-back" id="btn-back-game">← 返回</button>
+        <span class="top-bar-right">
+          <span class="bgm-pause"><img class="audio-img-sm" src="assets/stop.png" alt="暂停"></span>
+          <span class="bgm-toggle"><img class="audio-img-sm" src="assets/speaker.png" alt="音乐"></span>
+          <span class="stamina-display"><img class="stamina-icon" src="assets/stamina.png" alt="体力"> <span id="game-stamina">20</span></span>
+        </span>
+      </div>
+      <div class="game-board" id="game-board">
+        <!-- 棋盘由 JS 动态渲染 -->
+      </div>
+      <div class="game-footer">
+        <span class="level-name">后宫搜寻</span>
+        <span class="pair-count">剩余 <span id="pair-count">0</span> 对</span>
+      </div>
+    </div>
+
+    <!-- ==================== 合成系统页面 ==================== -->
+    <div id="page-synthesis" class="page page-synthesis" style="display:none;">
+      <div class="synthesis-bg"></div>
+      <div class="top-bar">
+        <button class="btn-back" id="btn-back-synthesis">← 返回</button>
+        <span class="top-bar-right">
+          <span class="bgm-pause"><img class="audio-img-sm" src="assets/stop.png" alt="暂停"></span>
+          <span class="bgm-toggle"><img class="audio-img-sm" src="assets/speaker.png" alt="音乐"></span>
+          <span class="stamina-display"><img class="stamina-icon" src="assets/stamina.png" alt="体力"> <span id="syn-stamina">20</span></span>
+        </span>
+      </div>
+      <!-- 合成放置区 -->
+      <div class="synth-area">
+        <div class="synth-slot" id="synth-slot-1">+</div>
+        <div class="synth-arrow">→</div>
+        <div class="synth-slot synth-result" id="synth-result">?</div>
+      </div>
+      <button class="btn-synth" id="btn-synth" disabled>合　成</button>
+      <!-- 背包 -->
+      <div class="inventory-area">
+        <p class="inv-title">证据背包</p>
+        <div class="inv-grid" id="inv-grid">
+          <!-- 由 JS 渲染 -->
+        </div>
+        <!-- 合成规则提示 -->
+        <div class="synth-rules" id="synth-rules">
+          <div class="sr-line">合欢花 x2 → 珊瑚手钏 x1</div>
+          <div class="sr-line">珊瑚手钏 x2 → 竹笛 x1</div>
+          <div class="sr-line">竹笛 x2 → 玉佩 x1</div>
+          <div class="sr-line">玉佩 x2 → 认亲碗 x1</div>
+          <div class="sr-line">认亲碗 x2 → 护甲 x1</div>
+          <div class="sr-line">护甲 x2 → 小像 x1</div>
+          <div class="sr-final-hint">集齐甄嬛小像即可触发结局</div>
+        </div>
+      </div>
+      <!-- 证据进度条（底部） -->
+      <div class="evidence-chain mini-chain" id="synth-evidence-chain"></div>
+    </div>
+
+    <!-- ==================== 结局页面 ==================== -->
+    <div id="page-ending" class="page page-ending" style="display:none;">
+      <div class="ending-bg"></div>
+      <!-- BGM 控制（右上角） -->
+      <div class="audio-control" id="bgm-control-ending">
+        <span class="bgm-pause"><img class="audio-img" src="assets/stop.png" alt="暂停"></span>
+        <span class="bgm-toggle"><img class="audio-img" src="assets/speaker.png" alt="音乐"></span>
+      </div>
+      <div class="ending-content">
+        <!-- Step 1: 呈递台词 -->
+        <div class="ending-step" id="ending-step-1">
+          <div class="ending-speech-bubble">
+            <p>「皇上，甄嬛与果郡王私通秽乱后宫，</p>
+            <p>证据确凿，请皇上明察！」</p>
+          </div>
+          <div class="ending-speech-bubble-speaker">—— 祺贵人</div>
+        </div>
+
+        <!-- Step 2: 证据飞入合成（动画占位） -->
+        <div class="ending-step" id="ending-step-2" style="display:none;">
+          <div class="ending-evidence-row" id="ending-evi-row">
+            <img class="ending-evi evidence-img" src="assets/evidence/hehuanhua.png" alt="合欢花">
+            <img class="ending-evi evidence-img" src="assets/evidence/shanhushouchuan.png" alt="珊瑚手钏">
+            <img class="ending-evi evidence-img" src="assets/evidence/zhudi.png" alt="竹笛">
+            <img class="ending-evi evidence-img" src="assets/evidence/yupei.png" alt="玉佩">
+            <img class="ending-evi evidence-img" src="assets/evidence/dixuerenqinwan.png" alt="认亲碗">
+            <img class="ending-evi evidence-img" src="assets/evidence/hujia.png" alt="护甲">
+          </div>
+          <div class="ending-evi-label">六件证据，呈递御前</div>
+        </div>
+
+        <!-- Step 3: 结局插画 + 最终字幕 -->
+        <div class="ending-step" id="ending-step-3" style="display:none;">
+          <div class="ending-illustration" id="ending-illustration">
+            <img class="ending-img" src="assets/ending.png" alt="甄嬛与果郡王被关入笼中">
+          </div>
+          <div class="ending-speech-bubble">
+            <p class="ending-line-1">「甄嬛，你可知罪？」</p>
+          </div>
+          <div class="ending-speech-bubble">
+            <p class="ending-line-2">「一切……都完了。」</p>
+          </div>
+          <p class="final-subtitle">—— 祺贵人告发成功，后宫风云，尘埃落定。——</p>
+        </div>
+
+        <!-- 重新开始按钮（最后才出现） -->
+        <button class="btn-restart" id="btn-restart" style="display:none;">重新开始</button>
+      </div>
+    </div>
+
+    <!-- ==================== 台词弹窗 ==================== -->
+    <div id="modal-line" class="modal-overlay" style="display:none;">
+      <div class="modal-box">
+        <p class="modal-speaker">祺贵人</p>
+        <p class="modal-line" id="modal-line-text"></p>
+        <button class="btn-modal-close" id="btn-modal-close">确　认</button>
+      </div>
+    </div>
+
+    <!-- ==================== 体力耗尽弹窗 ==================== -->
+    <div id="modal-stamina" class="modal-overlay" style="display:none;">
+      <div class="modal-box">
+        <p class="modal-title">体力不足</p>
+        <p class="modal-body">祺贵人：「本宫累了，先歇一歇，养足精神再来。」<br><span style="font-size:11px;color:var(--gold-dark);">需 2 点体力开始一局连连看</span></p>
+        <button class="btn-modal-close" id="btn-stamina-rest">休息片刻（满体力）</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JS 按逻辑顺序加载 -->
+  <script src="js/gameState.js"></script>
+  <script src="js/staminaSystem.js"></script>
+  <script src="js/pathFinder.js"></script>
+  <script src="js/boardGenerator.js"></script>
+  <script src="js/boardRenderer.js"></script>
+  <script src="js/evidenceSystem.js"></script>
+  <script src="js/uiManager.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

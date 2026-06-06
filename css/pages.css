@@ -1,0 +1,1101 @@
+/* ============================================================
+   页面专属样式
+   ============================================================ */
+
+/* --------------------------------------------------
+   开场画面 (page-opening)
+   -------------------------------------------------- */
+.page-opening {
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, #0a0a12 0%, #1a0a20 40%, #2a1020 70%, #1a0a10 100%);
+}
+
+.opening-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url(../assets/bg/开场背景.JPG);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.75;
+}
+
+/* 文字框 — 中上方 */
+.opening-speech-bubble {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(26, 26, 46, 0.85);
+  border: 2px solid var(--gold-dark);
+  padding: 14px 20px;
+  width: 300px;
+  text-align: center;
+  z-index: 5;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.speech-text {
+  color: var(--gold-light);
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.8;
+  letter-spacing: 2px;
+}
+
+/* 顶部游戏标题 */
+.opening-title {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 6px;
+  z-index: 10;
+  white-space: nowrap;
+  padding: 18px 60px;
+  background-image: url(../assets/plaque.png);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-width: 300px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+/* 提示说明框 */
+.opening-hint {
+  position: absolute;
+  top: 220px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  text-align: center;
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  z-index: 5;
+  padding: 10px 14px;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 4px;
+  animation: fadeIn 1s ease-out 0.5s both;
+}
+
+/* 祺贵人形象 — 右下角 */
+.opening-character {
+  position: absolute;
+  bottom: 100px;
+  right: 0;
+  width: 180px;
+  height: 240px;
+  z-index: 5;
+  animation: slideInRight 0.6s ease-out;
+}
+
+.opening-character img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* 开始按钮 */
+.btn-start {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #C9A84C, #8B6914);
+  color: var(--ivory);
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 10px;
+  padding: 12px 40px;
+  border: 2px solid var(--gold);
+  font-family: var(--pixel-font);
+  z-index: 5;
+  white-space: nowrap;
+  transition: opacity 0.3s, transform 0.2s;
+  animation: breathe 2s ease-in-out infinite;
+}
+
+.btn-start:not(:disabled):hover {
+  transform: translateX(-50%) scale(1.05);
+}
+
+/* 音频控制 */
+.audio-control {
+  position: absolute;
+  top: 86px;
+  right: 32px;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.audio-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.audio-img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+/* --------------------------------------------------
+   主界面 (page-main)
+   -------------------------------------------------- */
+.page-main {
+  background: linear-gradient(180deg, #1A1A2E 0%, #2a1520 50%, #1a0a10 100%);
+}
+
+.main-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url(../assets/bg/主界面背景.JPG);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.75;
+}
+
+/* 主菜单按钮 */
+.main-menu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  z-index: 5;
+  padding-top: 20px;
+}
+
+/* 游戏规则提示 */
+.rules-trigger {
+  position: relative;
+  cursor: default;
+}
+.rules-link {
+  color: var(--gold-dark);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border: 1px solid var(--gold-dark);
+  padding: 4px 10px;
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(20,18,30,0.92), rgba(35,18,25,0.95));
+  transition: color 0.2s, border-color 0.2s;
+}
+.rules-link:hover {
+  color: var(--gold);
+}
+.rules-tooltip {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  background: rgba(10, 8, 16, 0.95);
+  border: 1px solid var(--gold-dark);
+  padding: 10px 14px;
+  z-index: 20;
+  text-align: left;
+}
+.rules-trigger:hover .rules-tooltip {
+  display: block;
+}
+.rt-line {
+  color: var(--gold-light);
+  font-size: 11px;
+  line-height: 2;
+  letter-spacing: 0.5px;
+}
+
+.btn-menu {
+  width: 220px;
+  padding: 16px 0;
+  background: linear-gradient(180deg, rgba(20,18,30,0.92), rgba(35,18,25,0.95));
+  border: 2px solid var(--gold-dark);
+  color: var(--ivory);
+  font-family: var(--pixel-font);
+  text-align: center;
+  transition: border-color 0.3s, transform 0.2s;
+}
+
+.btn-menu:hover {
+  border-color: var(--gold);
+  transform: scale(1.03);
+}
+
+.btn-icon {
+  display: block;
+  margin-bottom: 10px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-icon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.btn-label {
+  font-size: 16px;
+  letter-spacing: 4px;
+  display: block;
+}
+
+.btn-sub-label {
+  font-size: 11px;
+  color: var(--gold-dark);
+  display: block;
+  margin-top: 6px;
+}
+
+/* 证据进度 */
+.btn-reset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 6px auto 6px;
+  background: linear-gradient(180deg, rgba(20,18,30,0.55), rgba(35,18,25,0.6));
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  color: rgba(255,255,255,0.45);
+  font-family: var(--pixel-font);
+  font-size: 13px;
+  font-weight: bold;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+  z-index: 5;
+}
+.btn-reset:hover {
+  color: rgba(255,255,255,0.8);
+  background: linear-gradient(180deg, rgba(20,18,30,0.7), rgba(35,18,25,0.75));
+}
+
+.restart-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.evidence-progress {
+  z-index: 5;
+  padding: 12px 10px 16px;
+  background: rgba(10,8,16,0.8);
+  border-top: 1px solid var(--gold-dark);
+}
+
+.progress-title {
+  color: var(--gold-dark);
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.evidence-chain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.evi-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 36px;
+}
+
+.evi-slot .evi-emoji {
+  font-size: 18px;
+  filter: grayscale(1);
+  opacity: 0.3;
+  transition: all 0.3s;
+}
+
+.evi-slot.unlocked .evi-emoji {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+.evi-slot .evi-label {
+  font-size: 8px;
+  color: var(--gray-slot);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.evi-slot.unlocked .evi-label {
+  color: var(--gold-light);
+}
+
+.evi-arrow {
+  color: var(--gray-slot);
+  font-size: 12px;
+}
+
+.progress-bar-bg {
+  width: 260px;
+  height: 8px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid var(--gold-dark);
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  transition: width 0.5s ease;
+}
+
+.inventory-text {
+  text-align: center;
+  font-size: 12px;
+  color: var(--gold-light);
+  margin-top: 6px;
+}
+
+/* --------------------------------------------------
+   连连看游戏页面 (page-game)
+   -------------------------------------------------- */
+.page-game {
+  background: #111120;
+}
+
+.game-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url(../assets/bg/棋盘背景.JPG);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.75;
+}
+
+.game-board {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+  padding: 20px 16px 16px;
+  align-content: start;
+  z-index: 5;
+  position: relative;
+}
+
+/* 消除连线 SVG 覆盖层 */
+#connect-line-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+  overflow: visible;
+}
+
+/* 游戏方块 */
+.game-tile {
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1e1e32;
+  border: 1px solid rgba(255,255,255,0.15);
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  position: relative;
+  border-radius: 2px;
+  image-rendering: pixelated;
+}
+
+.game-tile:hover {
+  border-color: rgba(201,168,76,0.4);
+}
+
+.game-tile.selected {
+  transform: scale(1.15);
+  border-color: var(--gold);
+  box-shadow: 0 0 8px rgba(201,168,76,0.6);
+  z-index: 10;
+}
+
+.game-tile.removed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.game-tile .tile-img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* ===== 证据图片通用样式 ===== */
+.evidence-img {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+.evidence-img-sm {
+  width: 16px;
+  height: 16px;
+  margin-right: 2px;
+}
+
+/* 合成槽图片放大 */
+.synth-slot .evidence-img,
+.synth-result .evidence-img {
+  width: 28px;
+  height: 28px;
+}
+
+/* 证据链图片 */
+.evi-slot .evi-emoji.evidence-img {
+  width: 22px;
+  height: 22px;
+  filter: grayscale(1);
+  opacity: 0.3;
+  transition: all 0.3s;
+}
+.evi-slot.unlocked .evi-emoji.evidence-img {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+.game-footer {
+  height: var(--footer-h);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  background: rgba(10,8,18,0.75);
+  border-top: 1px solid var(--gold-dark);
+  z-index: 5;
+}
+
+.level-name {
+  color: var(--gold-dark);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.pair-count {
+  color: var(--gold-light);
+  font-size: 13px;
+}
+
+.game-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.7);
+  z-index: 20;
+  gap: 16px;
+}
+
+.game-overlay .overlay-text {
+  color: var(--gold);
+  font-size: 20px;
+  letter-spacing: 4px;
+  animation: floatIn 0.5s ease-out;
+}
+
+.game-overlay .overlay-sub {
+  color: var(--ivory);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.game-overlay .overlay-desc {
+  color: var(--gold-dark);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.game-overlay .overlay-btn {
+  background: var(--gold-dark);
+  color: var(--ivory);
+  border: 1px solid var(--gold);
+  font-family: var(--pixel-font);
+  font-size: 14px;
+  padding: 8px 24px;
+  margin-top: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.game-overlay .overlay-btn:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+/* 通关合欢花掉落粒子 */
+.flower-rain {
+  position: relative;
+  height: 40px;
+  margin: 8px 0;
+  overflow: hidden;
+}
+
+.flower-particle {
+  position: absolute;
+  top: -20px;
+  font-size: 18px;
+  animation: flowerFall 1.2s ease-in forwards;
+  animation-delay: 0s;
+}
+
+@keyframes flowerFall {
+  0%   { top: -20px; opacity: 1; transform: rotate(0deg); }
+  60%  { opacity: 1; }
+  100% { top: 40px; opacity: 0; transform: rotate(360deg); }
+}
+
+.drop-evidence {
+  color: var(--gold-light);
+  font-size: 16px;
+}
+
+.drop-count {
+  color: #ff6b6b;
+  font-size: 18px;
+  margin-left: 4px;
+}
+
+/* --------------------------------------------------
+   合成系统页面 (page-synthesis)
+   -------------------------------------------------- */
+.page-synthesis {
+  background: #1a1520;
+}
+
+.synthesis-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url(../assets/bg/合成界面背景.JPG);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.55;
+}
+
+/* 合成放置区 */
+.synth-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0 12px;
+  z-index: 5;
+}
+
+.synth-slot {
+  width: 64px;
+  height: 64px;
+  border: 2px dashed var(--gray-slot);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  color: var(--gray-slot);
+  background: rgba(10,8,16,0.6);
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.synth-slot.filled {
+  border-color: var(--gold-dark);
+  background: rgba(10,8,16,0.65);
+}
+
+.synth-result {
+  border-color: var(--gold);
+  background: rgba(10,8,16,0.65);
+}
+
+.synth-result.preview {
+  border-style: solid;
+  color: var(--gold-light);
+}
+
+.synth-arrow {
+  color: var(--gold-dark);
+  font-size: 20px;
+}
+
+/* 合成按钮 */
+.btn-synth {
+  display: block;
+  margin: 8px auto 16px;
+  background: linear-gradient(180deg, #C9A84C, #8B6914);
+  color: var(--ivory);
+  font-size: 16px;
+  letter-spacing: 4px;
+  padding: 8px 48px;
+  border: 2px solid var(--gold);
+  font-family: var(--pixel-font);
+  z-index: 5;
+}
+
+.btn-synth:not(:disabled):hover {
+  background: linear-gradient(180deg, #D4B85C, #9B7924);
+}
+
+/* 背包 */
+.inventory-area {
+  flex: 1;
+  padding: 0 12px 8px;
+  z-index: 5;
+  overflow-y: auto;
+  background: rgba(10,8,16,0.55);
+  border-radius: 4px;
+  margin: 0 8px 8px;
+}
+
+.inv-title {
+  color: var(--gold-dark);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.inv-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.inv-item {
+  width: 52px;
+  height: 60px;
+  background: rgba(10,8,16,0.65);
+  border: 1px solid var(--gray-slot);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  position: relative;
+}
+
+.inv-item:hover {
+  border-color: var(--gold-dark);
+}
+
+.inv-item .inv-emoji {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.inv-item .inv-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--crimson);
+  color: var(--ivory);
+  font-size: 10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 可合成标记 */
+.inv-item .inv-synth-badge {
+  position: absolute;
+  bottom: -4px;
+  left: -4px;
+  background: var(--gold-dark);
+  color: var(--ivory);
+  font-size: 9px;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--gold);
+}
+
+.inv-item .inv-label {
+  font-size: 8px;
+  color: var(--gold-light);
+  margin-top: 2px;
+}
+
+.inv-item.selected {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.12);
+}
+
+/* 合成规则提示（背包框下方） */
+.synth-rules {
+  margin-top: 12px;
+  padding: 8px 10px;
+  background: rgba(10,8,16,0.6);
+  border: 1px solid var(--gray-slot);
+  text-align: center;
+  line-height: 1.8;
+}
+.synth-rules .sr-line {
+  color: var(--gold-light);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.synth-rules .sr-final-hint {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+/* 背包空状态 */
+.inv-empty {
+  width: 100%;
+  text-align: center;
+  padding: 24px 0;
+  color: var(--gray-slot);
+  font-size: 13px;
+}
+
+.inv-empty-sub {
+  font-size: 11px;
+  color: var(--gold-dark);
+  margin-top: 6px;
+}
+
+/* 迷你进度条 */
+.mini-chain {
+  height: 36px;
+  padding: 4px 0;
+  background: rgba(0,0,0,0.3);
+  border-top: 1px solid var(--gold-dark);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --------------------------------------------------
+   结局页面 (page-ending)
+   -------------------------------------------------- */
+.page-ending {
+  position: relative;
+  background: linear-gradient(180deg, #0a0a12, #1a0a10);
+  justify-content: center;
+  align-items: center;
+}
+
+.ending-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url(../assets/bg/结局大殿背景.JPG);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.75;
+}
+
+.ending-content {
+  z-index: 5;
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+}
+
+/* 结局 Step 动画 */
+.ending-step {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* 台词框 */
+.ending-speech-bubble {
+  background: rgba(26, 26, 46, 0.85);
+  border: 2px solid var(--gold-dark);
+  padding: 14px 18px;
+  text-align: center;
+  margin: 0 auto 14px;
+  width: 280px;
+  color: var(--gold-light);
+  font-size: 14px;
+  line-height: 2.2;
+  letter-spacing: 1px;
+}
+
+.ending-speech-bubble-speaker {
+  color: var(--gold-dark);
+  font-size: 12px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* 证据行 */
+.ending-evidence-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 8px;
+}
+
+.ending-evi {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  animation: eviPopIn 0.4s ease-out both;
+}
+.ending-evi:nth-child(1) { animation-delay: 0.0s; }
+.ending-evi:nth-child(2) { animation-delay: 0.15s; }
+.ending-evi:nth-child(3) { animation-delay: 0.3s; }
+.ending-evi:nth-child(4) { animation-delay: 0.45s; }
+.ending-evi:nth-child(5) { animation-delay: 0.6s; }
+.ending-evi:nth-child(6) { animation-delay: 0.75s; }
+
+@keyframes eviPopIn {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.ending-evi-label {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.ending-illustration {
+  width: 100%;
+  max-width: 340px;
+  margin: 24px auto 16px;
+}
+
+.ending-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.ending-line-1 {
+  animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+.ending-line-2 {
+  animation: fadeInUp 0.6s ease-out 0.6s both;
+}
+
+.final-subtitle {
+  color: var(--gold-dark);
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 4px;
+  margin-bottom: 36px;
+  animation: fadeIn 1s ease-out 1.2s both;
+}
+
+.btn-restart {
+  background: var(--gold-dark);
+  color: var(--ivory);
+  font-size: 14px;
+  padding: 10px 32px;
+  border: 1px solid var(--gold);
+  font-family: var(--pixel-font);
+  cursor: pointer;
+  transition: background 0.2s;
+  animation: fadeIn 0.5s ease-out both;
+}
+.btn-restart:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+/* 结局底部导航栏（上一步 / 下一步） */
+.step-nav-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px 20px;
+  z-index: 30;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.btn-step-prev {
+  background: rgba(26, 26, 46, 0.75);
+  color: var(--gold-dark);
+  font-size: 13px;
+  font-family: var(--pixel-font);
+  border: 1px solid var(--gold-dark);
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-step-prev:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.btn-step-next {
+  background: linear-gradient(180deg, #C9A84C, #8B6914);
+  color: var(--ivory);
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  padding: 10px 22px;
+  border: 2px solid var(--gold);
+  font-family: var(--pixel-font);
+  cursor: pointer;
+  transition: transform 0.2s;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+.btn-step-next:hover {
+  transform: scale(1.08);
+}
+
+/* --------------------------------------------------
+   呈递御前按钮 & 小像居中放大动画
+   -------------------------------------------------- */
+.present-btn-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.btn-present {
+  background: linear-gradient(180deg, #C9A84C, #8B6914);
+  color: var(--ivory);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  padding: 10px 18px;
+  border: 2px solid var(--gold);
+  font-family: var(--pixel-font);
+  cursor: pointer;
+  animation: breathe 2s ease-in-out infinite;
+  transition: transform 0.2s;
+}
+
+.btn-present:hover {
+  transform: scale(1.08);
+}
+
+/* 小像居中放大覆盖层 */
+.xiaoxiang-zoom-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  background: rgba(0,0,0,0.6);
+  animation: fadeIn 0.4s ease-out;
+}
+
+.xiaoxiang-zoom-img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  animation: xiaoxiangZoomIn 2s ease-out forwards;
+}
+
+@keyframes xiaoxiangZoomIn {
+  0%   { transform: scale(0.2); opacity: 0; }
+  30%  { transform: scale(2.8); opacity: 1; }
+  55%  { transform: scale(2.2); opacity: 1; }
+  80%  { transform: scale(2.5); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 1; }
+}
+
+/* --------------------------------------------------
+   动画
+   -------------------------------------------------- */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 0 4px rgba(201,168,76,0.3); }
+  50%      { box-shadow: 0 0 12px rgba(201,168,76,0.6); }
+}
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* top-bar 右侧容器（BGM + 体力） */
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* top-bar 内小号喇叭图标 */
+.audio-img-sm {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: opacity 0.2s;
+}
+.audio-img-sm:hover {
+  opacity: 0.75;
+}
+
+/* 结局页面 BGM 控制 */
+#bgm-control-ending {
+  top: 12px;
+  right: 12px;
+}
